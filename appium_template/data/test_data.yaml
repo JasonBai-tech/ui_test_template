@@ -1,0 +1,12 @@
+# Test data shared across platforms
+users:
+  valid:
+    username: testuser
+    password: "P@ssw0rd"
+  invalid:
+    username: testuser
+    password: wrong_password
+
+# H5 / 小程序流程用数据
+webview:
+  keyword: appium

@@ -1,0 +1,18 @@
+Appium-Python-Client>=4.0.0
+selenium>=4.20.0
+pytest>=8.0.0
+pytest-html>=4.1.1
+pytest-xdist>=3.5.0
+allure-pytest>=2.13.5
+PyYAML>=6.0.1
+
+# 图像匹配（模板匹配 + 特征点匹配）能力，算法复用 Airtest 开源项目（Apache-2.0）
+# airtest 会自带 opencv-contrib-python 与 numpy
+airtest>=1.3.0
+
+# OCR 文字定位能力，算法/模型复用 RapidOCR(PaddleOCR ONNX 版) 开源项目（Apache-2.0）
+# 注意：需 numpy<2、且与 airtest 共用 opencv-contrib-python（勿再单独装 opencv-python）
+rapidocr-onnxruntime>=1.3.0
+numpy<2.0
+
+

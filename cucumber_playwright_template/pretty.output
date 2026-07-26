@@ -1,0 +1,157 @@
+@cart
+功能: 购物车模块 # features/cart.feature:4
+  作为已登录用户
+  我希望把商品加入购物车并查看
+  背景:   # features/cart.feature:8
+
+  场景: 加入商品后购物车能看到该商品                  # features/cart.feature:11
+    假如 已用标准账号登录并进入商品列表页               # features/steps/common_steps.py:22
+    当 将商品 "Sauce Labs Backpack" 加入购物车 # features/steps/inventory_steps.py:13
+    而且 进入购物车页面                        # features/steps/cart_steps.py:5
+    那么 购物车应处于购物车页                     # features/steps/cart_steps.py:10
+      Assertion Failed: 未进入购物车页
+      Captured logging:
+      INFO:cucumber-selenium:导航到: https://www.saucedemo.com
+      INFO:cucumber-selenium:填写 #user-name = standard_user
+      INFO:cucumber-selenium:填写 #password = secret_sauce
+      INFO:cucumber-selenium:点击: #login-button
+      INFO:cucumber-selenium:点击: [data-test='add-to-cart-sauce-labs-backpack']
+      INFO:cucumber-selenium:点击: .shopping_cart_link
+
+    而且 购物车条目数应为 1                     # None
+    而且 购物车应包含商品 "Sauce Labs Backpack" # None
+
+  场景: 点击 Continue Shopping 返回商品列表页      # features/cart.feature:18
+    假如 已用标准账号登录并进入商品列表页                 # features/steps/common_steps.py:22
+    当 将商品 "Sauce Labs Bike Light" 加入购物车 # features/steps/inventory_steps.py:13
+    而且 进入购物车页面                          # features/steps/cart_steps.py:5
+    而且 点击继续购物                           # features/steps/cart_steps.py:25
+      Traceback (most recent call last):
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/venv/lib/python3.9/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/venv/lib/python3.9/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+        File "features/steps/cart_steps.py", line 27, in step_continue_shopping
+          context.inventory_page = context.cart_page.continue_shopping()
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/pages/cart_page.py", line 37, in continue_shopping
+          self.click(self.CONTINUE_SHOPPING)
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/pages/base_page.py", line 138, in click
+          el = self._wait().until(EC.element_to_be_clickable(self._by(selector)))
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/venv/lib/python3.9/site-packages/selenium/webdriver/support/wait.py", line 105, in until
+          raise TimeoutException(message, screen, stacktrace)
+      selenium.common.exceptions.TimeoutException: Message: 
+      Stacktrace:
+      0   chromedriver                        0x00000001052336fc chromedriver + 5945084
+      1   chromedriver                        0x0000000104cd44e8 chromedriver + 312552
+      2   chromedriver                        0x0000000104d1d96c chromedriver + 612716
+      3   chromedriver                        0x0000000104d5cc94 chromedriver + 871572
+      4   chromedriver                        0x0000000104d1333c chromedriver + 570172
+      5   chromedriver                        0x00000001051f8a04 chromedriver + 5704196
+      6   chromedriver                        0x00000001051fc284 chromedriver + 5718660
+      7   chromedriver                        0x00000001051de880 chromedriver + 5597312
+      8   chromedriver                        0x00000001051fcb18 chromedriver + 5720856
+      9   chromedriver                        0x00000001051cf9f8 chromedriver + 5536248
+      10  chromedriver                        0x000000010522140c chromedriver + 5870604
+      11  chromedriver                        0x000000010522156c chromedriver + 5870956
+      12  chromedriver                        0x0000000105233354 chromedriver + 5944148
+      13  libsystem_pthread.dylib             0x00000001a009bc04 _pthread_start + 132
+      14  libsystem_pthread.dylib             0x00000001a0096ba4 thread_start + 4
+      
+      
+      Captured logging:
+      INFO:cucumber-selenium:导航到: https://www.saucedemo.com
+      INFO:cucumber-selenium:填写 #user-name = standard_user
+      INFO:cucumber-selenium:填写 #password = secret_sauce
+      INFO:cucumber-selenium:点击: #login-button
+      INFO:cucumber-selenium:点击: [data-test='add-to-cart-sauce-labs-bike-light']
+      INFO:cucumber-selenium:点击: .shopping_cart_link
+      INFO:cucumber-selenium:点击: [data-test='continue-shopping']
+
+    那么 应回到商品列表页                         # None
+
+@demo
+功能: 演示与调试 # features/highlight_demo.feature:8
+  演示自动高亮与包含文本定位，脚本里无需手写 highlight
+  场景: 登录流程自动高亮，脚本无需手写 highlight  # features/highlight_demo.feature:11
+    假如 打开登录页                     # features/steps/common_steps.py:16
+    当 使用标准账号登录                   # features/steps/login_steps.py:7
+    那么 应进入商品列表页                  # features/steps/common_steps.py:30
+
+  场景: 在多个商品卡片中按文本定位 Backpack          # features/highlight_demo.feature:16
+    假如 已用标准账号登录并进入商品列表页               # features/steps/common_steps.py:22
+    那么 按文本 "Backpack" 过滤商品卡片应恰好匹配 1 张 # features/steps/inventory_steps.py:34
+
+@inventory
+功能: 商品列表模块 # features/inventory.feature:4
+  作为已登录用户
+  我希望浏览、加入购物车并排序商品
+  背景:   # features/inventory.feature:9
+
+  场景: 列表默认展示 6 个商品      # features/inventory.feature:12
+    假如 已用标准账号登录并进入商品列表页 # features/steps/common_steps.py:22
+    那么 商品数量应为 6         # features/steps/inventory_steps.py:8
+
+  场景: 加入 1 个商品后购物车角标显示 1              # features/inventory.feature:15
+    假如 已用标准账号登录并进入商品列表页               # features/steps/common_steps.py:22
+    当 将商品 "Sauce Labs Backpack" 加入购物车 # features/steps/inventory_steps.py:13
+    那么 购物车角标应为 1                      # features/steps/inventory_steps.py:18
+
+  场景: 加入多个商品角标数量累加                       # features/inventory.feature:19
+    假如 已用标准账号登录并进入商品列表页                  # features/steps/common_steps.py:22
+    当 将商品 "Sauce Labs Backpack" 加入购物车    # features/steps/inventory_steps.py:13
+    而且 将商品 "Sauce Labs Bike Light" 加入购物车 # features/steps/inventory_steps.py:13
+    那么 购物车角标应为 2                         # features/steps/inventory_steps.py:18
+      Traceback (most recent call last):
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/venv/lib/python3.9/site-packages/behave/model.py", line 1329, in run
+          match.run(runner.context)
+        File "/Users/laobai/Public/code_my/cucumber_selenium_template/venv/lib/python3.9/site-packages/behave/matchers.py", line 98, in run
+          self.func(context, *args, **kwargs)
+        File "features/steps/inventory_steps.py", line 20, in step_cart_badge
+          assert context.inventory_page.cart_count() == count
+      AssertionError
+      
+      Captured logging:
+      INFO:cucumber-selenium:导航到: https://www.saucedemo.com
+      INFO:cucumber-selenium:填写 #user-name = standard_user
+      INFO:cucumber-selenium:填写 #password = secret_sauce
+      INFO:cucumber-selenium:点击: #login-button
+      INFO:cucumber-selenium:点击: [data-test='add-to-cart-sauce-labs-backpack']
+      INFO:cucumber-selenium:点击: [data-test='add-to-cart-sauce-labs-bike-light']
+
+
+  场景: 按名称 Z→A 排序后列表应为倒序  # features/inventory.feature:24
+    假如 已用标准账号登录并进入商品列表页  # features/steps/common_steps.py:22
+    当 选择排序方式 "za"        # features/steps/inventory_steps.py:23
+    那么 商品名称应按倒序排列        # features/steps/inventory_steps.py:28
+
+@login
+功能: 登录模块 # features/login.feature:6
+  作为 SauceDemo 电商用户
+  我希望能够登录系统
+  以便浏览商品并下单
+  @smoke
+  场景: 标准账号可成功登录并进入商品列表页  # features/login.feature:12
+    假如 打开登录页             # features/steps/common_steps.py:16
+    当 使用标准账号登录           # features/steps/login_steps.py:7
+    那么 应进入商品列表页          # features/steps/common_steps.py:30
+
+  场景: 被锁定账号登录应提示错误              # features/login.feature:17
+    假如 打开登录页                    # features/steps/common_steps.py:16
+    当 使用被锁定账号登录                 # features/steps/login_steps.py:12
+    那么 应看到登录错误提示包含 "locked out" # features/steps/login_steps.py:31
+
+  场景大纲: 非法输入应给出对应错误提示 -- @1.1             # features/login.feature:31
+    假如 打开登录页                              # features/steps/common_steps.py:16
+    当 使用用户名 "" 密码 "secret_sauce" 登录       # features/steps/login_steps.py:22
+    那么 应看到登录错误提示包含 "Username is required" # features/steps/login_steps.py:31
+
+  场景大纲: 非法输入应给出对应错误提示 -- @1.2             # features/login.feature:32
+    假如 打开登录页                              # features/steps/common_steps.py:16
+    当 使用用户名 "standard_user" 密码 "" 登录      # features/steps/login_steps.py:22
+    那么 应看到登录错误提示包含 "Password is required" # features/steps/login_steps.py:31
+
+  场景大纲: 非法输入应给出对应错误提示 -- @1.3               # features/login.feature:33
+    假如 打开登录页                                # features/steps/common_steps.py:16
+    当 使用用户名 "wrong_user" 密码 "wrong_pass" 登录 # features/steps/login_steps.py:22
+    那么 应看到登录错误提示包含 "do not match"           # features/steps/login_steps.py:31
+

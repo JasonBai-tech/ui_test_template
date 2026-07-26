@@ -1,0 +1,4 @@
+# Selenium POM 学习项目依赖
+selenium==4.27.1             # Selenium 核心库（浏览器自动化；自带 Selenium Manager 自动管理驱动）
+pytest==9.1.1                # 测试框架
+allure-pytest==2.15.0        # 生成 Allure 测试报告（需另装 allure 命令行工具渲染）

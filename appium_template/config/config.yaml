@@ -1,0 +1,70 @@
+# Global framework configuration
+# Select the platform under test: android | ios | harmony
+platform: android
+
+# Appium server address (Appium 2.x/3.x default base path is "/").
+# 注意：base_path 末尾不要带斜杠，客户端会自动追加 /session，
+# 否则会拼成 //session 导致 404。留空即可连默认根路径。
+appium:
+  host: 127.0.0.1
+  port: 4723
+  base_path: ""
+
+# Global timeouts (seconds)
+timeouts:
+  implicit: 5
+  explicit: 15
+  page_load: 30
+
+# Per-platform desired capabilities.
+# Adjust deviceName / app / bundleId / appPackage to your own environment.
+capabilities:
+  android:
+    platformName: Android
+    appium:automationName: UiAutomator2
+    # 目标设备的 udid = `adb devices` 里那一串。
+    # 云真机(如 ys-device.effirst.com:<port>)每次会话端口会变，
+    # 建议运行时用环境变量覆盖：APPIUM_UDID=ys-device.effirst.com:20099 pytest ...
+    # settings.get_capabilities() 会用 APPIUM_UDID 覆盖下面的 udid/deviceName。
+    appium:udid: ys-device.effirst.com:20068
+    appium:deviceName: cloud-redmi5
+    appium:platformVersion: "8.1.0"
+    appium:appPackage: com.ss.android.article.news
+    appium:appActivity: com.ss.android.article.news.activity.MainActivity
+    appium:noReset: true
+    appium:newCommandTimeout: 120
+    # 多设备并行/避免端口冲突时，给每台设备一个独立的 systemPort：
+    # appium:systemPort: 8201
+    # appium:app: /absolute/path/to/app-debug.apk
+    # --- H5 / 混合App / 小程序（WebView）相关，按需打开 ---
+    # appium:autoWebview: false            # true=启动后自动进入 WebView 上下文
+    # appium:chromedriverExecutable: /path/to/chromedriver   # 需与 WebView 内核版本匹配
+    # appium:chromedriverAutodownload: true # 让 Appium 自动下载匹配的 chromedriver
+    # appium:ensureWebviewsHavePages: true
+    # 小程序(微信 X5 内核)额外：
+    # appium:chromeOptions: {"androidProcess": "com.tencent.mm:appbrand0"}
+
+
+  ios:
+    platformName: iOS
+    appium:automationName: XCUITest
+    appium:deviceName: iPhone 15
+    appium:platformVersion: "17.5"
+    appium:bundleId: com.example.app
+    appium:noReset: true
+    appium:newCommandTimeout: 120
+    # appium:app: /absolute/path/to/App.app
+    # --- H5 / 混合App / 小程序（WKWebView）相关，按需打开 ---
+    # appium:autoWebview: false            # true=启动后自动进入 WebView 上下文
+    # appium:includeSafariInWebviews: true # 需要连 Safari WebView 时开启
+    # iOS 走内置的 WebKit 代理，一般无需额外 chromedriver
+
+  harmony:
+    platformName: HarmonyOS
+    appium:automationName: HarmonyOS
+    appium:deviceName: HarmonyDevice
+    appium:platformVersion: "5.0"
+    appium:bundleName: com.example.app
+    appium:abilityName: EntryAbility
+    appium:noReset: true
+    appium:newCommandTimeout: 120

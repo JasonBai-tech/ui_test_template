@@ -1,0 +1,13 @@
+# Maven / Java
+target/
+*.class
+
+# 报告与日志（运行后生成）
+reports/allure-results/
+reports/allure-report/
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/

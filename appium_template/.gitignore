@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Reports & artefacts
+reports/report.html
+reports/screenshots/
+reports/logs/
+allure-results/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/

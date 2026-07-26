@@ -1,0 +1,5 @@
+# Playwright 学习项目依赖
+playwright==1.61.0            # Playwright 核心库（浏览器自动化）
+pytest==9.1.1                # 测试框架
+pytest-playwright==0.8.0     # 让 pytest 直接注入 page/browser 等 fixture
+allure-pytest==2.15.0        # 生成 Allure 测试报告（需另装 allure 命令行工具渲染）
